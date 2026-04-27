@@ -1,0 +1,45 @@
+# ─── Dependencies ────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ─── Environment / Secrets ───────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Build Outputs ───────────────────────────────────
+hardware-erp/frontend/dist/
+dist/
+build/
+
+# ─── IDE / OS ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Test / Coverage ────────────────────────────────
+coverage/
+*.test.js.snap
+
+# ─── Logs ────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─── SSH / Keys ─────────────────────────────────────
+*.pem
+*.key
+
+# ─── PDF Local Output ──────────────────────────────
+pdf-output/
+
+# ─── Misc ────────────────────────────────────────────
+.ebextensions/*.bak
+.elasticbeanstalk/
+*.pid
+hardware-erp-key-ec2.pem

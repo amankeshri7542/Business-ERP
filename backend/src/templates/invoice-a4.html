@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invoice {{invoiceNo}}</title>
+<style>
+  @page { size: A4; margin: 10mm 15mm; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #222;
+    background: #fff;
+    width: 180mm;
+    padding: 0;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+  .header .address {
+    font-size: 11px;
+    color: #444;
+    margin-bottom: 2px;
+  }
+  .header .contact {
+    font-size: 11px;
+    color: #444;
+  }
+  .header .title {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== INVOICE DETAILS ROW ===== */
+  .invoice-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  .invoice-details .left,
+  .invoice-details .right {
+    line-height: 1.6;
+  }
+  .invoice-details .right {
+    text-align: right;
+  }
+  .invoice-details strong {
+    font-weight: 600;
+  }
+
+  /* ===== CUSTOMER SECTION ===== */
+  .customer-section {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .customer-section .label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 2px;
+  }
+
+  /* ===== PREVIOUS BALANCE ===== */
+  .prev-balance-line {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c00;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    border: 1px solid #c00;
+    display: inline-block;
+  }
+
+  /* ===== ITEMS TABLE ===== */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+  .items-table thead th {
+    background: #f0f0f0;
+    border: 1px solid #999;
+    padding: 5px 4px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .items-table thead th.left {
+    text-align: left;
+  }
+  .items-table tbody td {
+    border: 1px solid #ccc;
+    padding: 4px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .items-table tbody td.left {
+    text-align: left;
+  }
+  .items-table tbody td.right {
+    text-align: right;
+  }
+  .items-table tbody tr:nth-child(even) {
+    background: #fafafa;
+  }
+
+  /* ===== FOOTER SECTION (totals + words) ===== */
+  .footer-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 20px;
+  }
+  .footer-left {
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .amount-words {
+    font-style: italic;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  /* ===== TOTALS BOX ===== */
+  .totals-box {
+    width: 220px;
+    flex-shrink: 0;
+  }
+  .totals-box table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .totals-box table td {
+    padding: 3px 6px;
+  }
+  .totals-box table td:first-child {
+    text-align: left;
+    color: #444;
+  }
+  .totals-box table td:last-child {
+    text-align: right;
+    font-weight: 500;
+  }
+  .totals-box .grand-total td {
+    font-size: 13px;
+    font-weight: 700;
+    border-top: 2px solid #333;
+    padding-top: 6px;
+  }
+  .totals-box .balance-due td {
+    color: #c00;
+    font-weight: 600;
+  }
+
+  /* ===== PAYMENT INFO ===== */
+  .payment-info {
+    font-size: 11px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .payment-info span.label {
+    color: #666;
+  }
+
+  /* ===== DECLARATION + SIGNATURE ===== */
+  .bottom-section {
+    margin-top: 24px;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+  }
+  .declaration {
+    font-size: 9px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .signature-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .signature-area .thank-you {
+    font-size: 11px;
+    color: #444;
+  }
+  .signature-area .signature {
+    text-align: center;
+    font-size: 11px;
+  }
+  .signature-area .signature .line {
+    border-top: 1px solid #333;
+    width: 160px;
+    margin-bottom: 4px;
+  }
+
+  @media print {
+    body { padding: 0; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>BUSINESS ERP</h1>
+  <div class="address">{{storeAddress}}</div>
+  <div class="contact">Phone: {{storePhone}}</div>
+  <div class="title">ROUGH ESTIMATE</div>
+</div>
+
+<!-- ===== INVOICE DETAILS ===== -->
+<div class="invoice-details">
+  <div class="left">
+    <div><strong>Invoice No:</strong> {{invoiceNo}}</div>
+    <div><strong>Date:</strong> {{date}}</div>
+  </div>
+  <div class="right">
+    <div><strong>Bill Type:</strong> {{billType}}</div>
+  </div>
+</div>
+
+<!-- ===== CUSTOMER SECTION ===== -->
+<div class="customer-section">
+  <div class="label">Bill To</div>
+  <div><strong>{{customerName}}</strong></div>
+  {{#SHOW_CUSTOMER_PHONE}}<div>Phone: {{customerPhone}}</div>{{/SHOW_CUSTOMER_PHONE}}
+  {{#SHOW_CUSTOMER_ADDRESS}}<div>Address: {{customerAddress}}</div>{{/SHOW_CUSTOMER_ADDRESS}}
+</div>
+
+<!-- ===== PREVIOUS BALANCE ===== -->
+{{#SHOW_PREV_BALANCE}}<div class="prev-balance-line">Previous Balance: ₹{{prevBalance}}</div>{{/SHOW_PREV_BALANCE}}
+
+<!-- ===== ITEMS TABLE ===== -->
+<table class="items-table">
+  <thead>
+    <tr>
+      <th>S.No</th>
+      <th class="left">Item Name</th>
+      <th>HSN</th>
+      <th>Qty</th>
+      <th>Rate</th>
+      <th>Disc%</th>
+      <th>GST%</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{ITEM_ROWS}}
+  </tbody>
+</table>
+
+<!-- ===== TOTALS + WORDS SECTION ===== -->
+<div class="footer-section">
+  <div class="footer-left">
+    <div class="amount-words"><strong>Amount in words:</strong> {{grandTotalWords}}</div>
+    {{#SHOW_PREV_BALANCE}}
+    <div style="margin-top: 4px;">Previous Balance: <strong>₹{{prevBalance}}</strong></div>
+    <div>Total Due: <strong>₹{{totalDue}}</strong></div>
+    {{/SHOW_PREV_BALANCE}}
+    {{#SHOW_PAYMENT_INFO}}
+    <div style="margin-top: 4px;">Paid: <strong>₹{{amountPaid}}</strong> ({{paymentMode}})</div>
+    {{/SHOW_PAYMENT_INFO}}
+    <div style="margin-top: 4px;"><strong>Balance Due: ₹{{balanceDue}}</strong></div>
+  </div>
+
+  <div class="totals-box">
+    <table>
+      <tr><td>Subtotal</td><td>₹{{subtotal}}</td></tr>
+      {{#SHOW_DISCOUNT_ROW}}<tr><td>Discount</td><td>-₹{{discountTotal}}</td></tr>{{/SHOW_DISCOUNT_ROW}}
+      <tr><td>Taxable Amount</td><td>₹{{taxableTotal}}</td></tr>
+      <tr><td>CGST</td><td>₹{{cgstTotal}}</td></tr>
+      <tr><td>SGST</td><td>₹{{sgstTotal}}</td></tr>
+      <tr class="grand-total"><td>Grand Total</td><td>₹{{grandTotal}}</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== BOTTOM SECTION ===== -->
+<div class="bottom-section">
+  <div class="declaration">
+    <strong>Declaration:</strong> We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
+  </div>
+  <div class="signature-area">
+    <div class="thank-you">Thank you for your business!</div>
+    <div class="signature">
+      <div>For <strong>BUSINESS ERP</strong></div>
+      <br /><br />
+      <div class="line"></div>
+      <div>Authorised Signatory</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
